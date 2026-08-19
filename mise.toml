@@ -1,13 +1,6 @@
 [tools]
 node = "26.15.0"
 "npm:@commitlint/cli" = "21.2.4"
-python = "3.12.14"
-"github:SARDONYX-sard/serde-hkx" = "2.0.0"
-"github:BadDogSkyrim/PyNifly" = "V28.0.0"
-
-[env]
-_.python.venv = { path = ".venv", create = true }
-PYNIFLY_ROOT = { value = "{{ tools['github:BadDogSkyrim/PyNifly'].path }}", tools = true }
 
 [hooks]
 postinstall = 'git config --local hook.commitlint.event commit-msg && git config --local hook.commitlint.command "mise exec -- commitlint --edit"'
