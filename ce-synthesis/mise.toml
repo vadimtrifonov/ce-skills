@@ -1,0 +1,11 @@
+[settings]
+experimental = true
+
+[tools]
+dotnet = "11"
+
+[deps.synthesis]
+auto = true
+sources = ["ce-synthesis.cs", "Patchers.cs"]
+outputs = ["bin/ce-synthesis.dll"]
+run = "dotnet publish ce-synthesis.cs -o bin --nologo -v:q"
