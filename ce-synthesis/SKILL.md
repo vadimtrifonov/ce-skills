@@ -6,11 +6,6 @@ compatibility: Windows x64.
 
 # Synthesis
 
-All commands require Synthesis to be closed.
-`run` also requires MO2 to be closed to prevent an existing instance from intercepting the launch with a different profile or environment.
-Let active work finish first.
-If either application still needs to be closed, ask permission, then close it gracefully.
-
 Work in this skill directory.
 Select the folder containing `PipelineSettings.json` and a profile by nickname or ID.
 
@@ -53,5 +48,6 @@ syn run '<MO2 root>' '<MO2 profile>' '<game Data directory>'
 
 Runs enabled Git patchers against the selected MO2 profile's virtual filesystem and load order.
 
+If `syn run` stops because MO2 is open, close MO2 when idle and retry.
 On success, the last line gives the temporary directory containing `Output\` and `run.log`.
 The runner does not install the generated plugins or change the MO2 load order, even if `UpdateLoadOrderAfterRun` is enabled.
